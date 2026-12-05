@@ -1,0 +1,57 @@
+:root {
+    --ink: #eaf6ea;
+    --muted: #b4cdbf;
+    --leaf: #b2e5b0;
+    --glow: #7ff3ee;
+    --cream: #fff4c4;
+    --deep: #07141a;
+    --panel: rgba(7, 20, 26, .62);
+    --line: rgba(178, 229, 176, .28);
+    --font: "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit
+}
+
+nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+body {
+    margin: 0;
+    background: var(--deep) url("assets/background.webp") center/cover no-repeat;
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--font);
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 20, 26, .15), rgba(7, 20, 26, .7) 65%, rgba(7, 20, 26, .88));
+    z-index: -1
+}
+
+main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 0 1.25rem 7rem
+}
+
+section {
+    padding: 2.5rem 0
+}

@@ -1,8 +1,15 @@
+
+
 function Home() {
   return (
-    <div className="home">
-      <h1>Welcome to the Home Page</h1>
-    </div>
+    <>
+      <nav aria-label="main">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#works">Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </>
   )
 }
 
