@@ -1,16 +1,14 @@
-
+import Header from '../Header/Header'
+import Nav from '../Nav/Nav'
+import './Home.css'
 
 function Home() {
-  return (
-    <>
-      <nav aria-label="main">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#works">Works</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </>
-  )
+    return (
+        <>
+            <Nav />
+            <Header />
+        </>
+    )
 }
 
 export default Home
