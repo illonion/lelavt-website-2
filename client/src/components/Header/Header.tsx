@@ -1,10 +1,10 @@
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.webp";
 import "./Header.css";
 
 function Header() {
     return (
         <header className="hero">
-            <img src={logo} alt="Lela" height="440" />
+            <img className="logo" src={logo} alt="Lela" width="900" height="440" />
             <p className="tag">Welcome to my little corner of the forest.</p>
             <div className="btns">
                 <a className="btn" href="#work">See my work</a>

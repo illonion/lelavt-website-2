@@ -8,46 +8,28 @@
     --panel: rgba(7, 20, 26, .62);
     --line: rgba(178, 229, 176, .28);
     --font: "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+    color-scheme: dark;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px)
 }
 
-*,
-*::before,
-*::after {
+#root *,
+#root *::before,
+#root *::after {
     box-sizing: inherit
 }
 
-@media (min-width: 760px) {
-    body {
-        font-size: 1.125rem
-    }
-
-    main {
-        padding-bottom: 4rem
-    }
-
-    .hero {
-        min-height: 90svh
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    .logo {
-        animation: none
-    }
-
-    html {
-        scroll-behavior: auto
-    }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: env(safe-area-inset-top, 0px)
 }
 
 body {
     margin: 0;
-    background: var(--deep) url("assets/background.webp") center/cover no-repeat;
+    background: var(--deep) url("assets/background.webp") center/cover fixed no-repeat;
     color: var(--ink);
-    font: 400 1.0625rem/1.65 var(--font);
+    font: 400 1.0625rem / 1.65 var(--font);
     min-height: 100%;
     -webkit-text-size-adjust: 100%
 }
@@ -68,4 +50,25 @@ main {
 
 section {
     padding: 2.5rem 0
+}
+
+a:focus-visible {
+    outline: 3px solid var(--glow);
+    outline-offset: 3px
+}
+
+@media (min-width: 760px) {
+    body {
+        font-size: 1.125rem
+    }
+
+    main {
+        padding-bottom: 4rem
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto
+    }
 }

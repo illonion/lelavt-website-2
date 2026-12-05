@@ -72,3 +72,15 @@
     background: var(--ink);
     color: var(--deep);
 }
+
+@media (min-width: 760px) {
+    .hero {
+        min-height: 90svh
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo {
+        animation: none
+    }
+}

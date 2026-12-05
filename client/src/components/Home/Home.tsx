@@ -6,7 +6,10 @@ function Home() {
     return (
         <>
             <Nav />
-            <Header />
+            <main id="top">
+                <Header />
+            </main>
+            
         </>
     )
 }
