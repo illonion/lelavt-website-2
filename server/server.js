@@ -4,11 +4,12 @@ import 'dotenv/config';
 import helmet from 'helmet';
 import morgan from 'morgan';
 
-app.use(helmet());
-app.use(morgan('dev'));
-
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Helmet and morgan
+app.use(helmet());
+app.use(morgan('dev'));
 
 // Middleware
 app.use(cors({ origin: 'http://localhost:5173' }));
@@ -19,7 +20,7 @@ app.listen(PORT, () => {
 });
 
 // Catch-all for undefined API routes
-app.use('/api/*', (req, res) => {
+app.use('/api/:param', (req, res) => {
     res.status(404).json({ error: `Route ${req.originalUrl} not found` });
 });
 
