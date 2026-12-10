@@ -1,6 +1,7 @@
 import Header from '../Header/Header'
 import Nav from '../Nav/Nav'
 import About from '../About/About'
+import Projects from '../Projects/Projects'
 import './Home.css'
 
 function Home() {
@@ -10,6 +11,7 @@ function Home() {
             <main>
                 <Header />
                 <About />
+                <Projects />
             </main>
         </>
     )

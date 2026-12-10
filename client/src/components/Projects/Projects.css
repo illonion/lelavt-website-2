@@ -1,0 +1,44 @@
+.project-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    border-left: 2px solid var(--line)
+}
+
+.project-list li {
+    position: relative;
+    padding: 0 0 1.5rem
+}
+
+.project-list li:last-child {
+    padding-bottom: 0
+}
+
+.project-list li::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem - 6px);
+    top: .55rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--glow);
+    box-shadow: 0 0 12px 3px rgba(127, 243, 238, .55);
+}
+
+.project-list a {
+    color: var(--ink);
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 1.15rem
+}
+
+.project-list a:hover {
+    color: var(--glow)
+}
+
+.project-list span {
+    display: block;
+    color: var(--muted);
+    font-size: .98rem
+}
