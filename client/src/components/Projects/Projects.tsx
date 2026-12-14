@@ -1,16 +1,64 @@
-import './Projects.css'
+
+import { useState } from "react";
+
+import projects from "./ProjectData";
+import ProjectCard from "./ProjectCard";
+import ProjectFilters from "./ProjectFilters";
+import ProjectLightbox from "./ProjectLightbox";
+
+import "./Projects.css";
 
 function Projects() {
+    const [activeFilter, setActiveFilter] = useState("all");
+    const [selectedProject, setSelectedProject] = useState(null);
+
+    const filteredProjects =
+        activeFilter === "all"
+            ? projects
+            : projects.filter(
+                  (project) => project.category === activeFilter
+              );
+
     return (
         <section id="work">
             <h2>Things I’ve made</h2>
-            <ul className="project-list">
-                <li><a href="#">Project one</a><span>A short line about what it is.</span></li>
-                <li><a href="#">Project two</a><span>A short line about what it is.</span></li>
-                <li><a href="#">Project three</a><span>A short line about what it is.</span></li>
-            </ul>
+
+            <p className="work-intro">
+                Emotes, osu! graphics, a few studies and showcase videos.
+                Tap a piece to see it bigger.
+            </p>
+
+            <ProjectFilters
+                activeFilter={activeFilter}
+                setActiveFilter={setActiveFilter}
+            />
+
+            <div className="gallery">
+                {filteredProjects.map((project) => (
+                    <ProjectCard
+                        key={project.title}
+                        project={project}
+                        onSelect={setSelectedProject}
+                    />
+                ))}
+            </div>
+
+            <p className="more">
+                <a
+                    href="https://vgen.co/lela/portfolio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    See the full portfolio on VGen
+                </a>
+            </p>
+
+            <ProjectLightbox
+                project={selectedProject}
+                onClose={() => setSelectedProject(null)}
+            />
         </section>
-    )
+    );
 }
 
 export default Projects;

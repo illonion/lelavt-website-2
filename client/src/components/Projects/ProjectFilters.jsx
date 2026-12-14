@@ -1,0 +1,27 @@
+const filters = [
+    { label: "All", value: "all" },
+    { label: "Emotes", value: "emotes" },
+    { label: "osu! graphics", value: "osu" },
+    { label: "Art", value: "art" },
+    { label: "Video edits", value: "video" },
+];
+
+function ProjectFilters({ activeFilter, setActiveFilter }) {
+    return (
+        <div className="filters" role="group" aria-label="Filter my work">
+            {filters.map((filter) => (
+                <button
+                    key={filter.value}
+                    type="button"
+                    data-filter={filter.value}
+                    aria-pressed={activeFilter === filter.value}
+                    onClick={() => setActiveFilter(filter.value)}
+                >
+                    {filter.label}
+                </button>
+            ))}
+        </div>
+    );
+}
+
+export default ProjectFilters;
