@@ -2,6 +2,7 @@ import Header from '../Header/Header'
 import Nav from '../Nav/Nav'
 import About from '../About/About'
 import Projects from '../Projects/Projects'
+import Contact from '../Contact/Contact'
 import './Home.css'
 
 function Home() {
@@ -12,6 +13,7 @@ function Home() {
                 <Header />
                 <About />
                 <Projects />
+                <Contact />
             </main>
         </>
     )

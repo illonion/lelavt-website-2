@@ -1,0 +1,28 @@
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem
+}
+
+.links a {
+    display: flex;
+    justify-content: space-between;
+    min-height: 3.25rem;
+    align-items: center;
+    padding: 0 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    background: rgba(7, 20, 26, .4)
+}
+
+.links a:hover {
+    border-color: var(--glow)
+}
+
+a:focus-visible {
+    outline: 3px solid var(--glow);
+    outline-offset: 3px
+}
