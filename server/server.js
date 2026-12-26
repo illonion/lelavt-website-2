@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
+import cookieSession from 'cookie-session';
+import { auth } from './auth.js';
 import helmet from 'helmet';
 import morgan from 'morgan';
 
@@ -14,6 +16,16 @@ app.use(morgan('dev'));
 // Middleware
 app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
+
+app.use(cookieSession({
+    name: 'session',
+    keys: [process.env.SESSION_SECRET],
+    maxAge: 24 * 60 * 60 * 1000,
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+}));
+app.use('/api/auth', auth);
 
 app.listen(PORT, () => {
     console.log(`Server listening on http://localhost:${PORT}`);
