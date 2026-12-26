@@ -3,6 +3,14 @@ import type { Project } from "./types";
 
 const projects: Project[] = [
     {
+        title: "",
+        category: "emotes",
+        type: "image",
+        full: "https://storage.vgen.co/uploads/d98254d2-756a-4d7e-92eb-10592ddb1de4/verified/JKQL6CU6V1O9/0bc515ba-2020-4583-a2ee-f1ba3f5d757f.webp",
+        thumbnail: "https://storage.vgen.co/uploads/d98254d2-756a-4d7e-92eb-10592ddb1de4/verified/JKQL6CU6V1O9/0bc515ba-2020-4583-a2ee-f1ba3f5d757f-showcase-thumbnail.webp",
+        href: "https://vgen.co/portfolio/fd6ef0c1-f89c-4b7c-a253-8d92ce653ed4"
+    },
+    {
         title: "xeriphie’s Custom Animal Emotes",
         category: "emotes",
         type: "video",
