@@ -7,7 +7,7 @@
     --deep: #07141a;
     --panel: rgba(7, 20, 26, .62);
     --line: rgba(178, 229, 176, .28);
-    --font: "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+    --font: "Nunito Variable", ui-rounded, "Segoe UI", system-ui, sans-serif;
     color-scheme: dark;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);

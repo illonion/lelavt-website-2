@@ -4,7 +4,7 @@ import "./Header.css";
 function Header() {
     return (
         <header className="hero">
-            <img className="logo" src={logo} alt="Lela" width="900" height="440" />
+            <img className="logo" src={logo} alt="Lela" width="900" height="440" fetchPriority="high" />
             <p className="tag">Welcome to this magical world!</p>
             <div className="btns">
                 <a className="btn" href="#work">See my work</a>

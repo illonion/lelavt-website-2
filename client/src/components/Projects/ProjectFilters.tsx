@@ -1,4 +1,6 @@
-const filters = [
+import type { Filter } from "./types";
+
+const filters: { label: string; value: Filter }[] = [
     { label: "All", value: "all" },
     { label: "Emotes", value: "emotes" },
     { label: "osu! graphics", value: "osu" },
@@ -6,7 +8,12 @@ const filters = [
     { label: "Video edits", value: "video" },
 ];
 
-function ProjectFilters({ activeFilter, setActiveFilter }) {
+type Props = {
+    activeFilter: Filter;
+    setActiveFilter: (filter: Filter) => void;
+};
+
+function ProjectFilters({ activeFilter, setActiveFilter }: Props) {
     return (
         <div className="filters" role="group" aria-label="Filter my work">
             {filters.map((filter) => (

@@ -1,22 +1,17 @@
+import type { MediaProject, Project } from "./types";
 
-function ProjectCard({ project, onSelect }) {
-    const isVideo = project.type === "video";
+type Props = {
+    project: Project;
+    onSelect: (project: MediaProject) => void;
+};
+
+function ProjectCard({ project, onSelect }: Props) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (project.type === "youtube") {
         return (
-            <a
-                className="piece video"
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                <img
-                    src={project.thumbnail}
-                    alt={project.title}
-                    loading="lazy"
-                    decoding="async"
-                />
+            <a className="piece video" href={project.href} target="_blank" rel="noopener noreferrer">
+                <img src={project.thumbnail} alt={project.title} loading="lazy" decoding="async" />
                 <span className="cap">{project.title}</span>
             </a>
         );
@@ -29,7 +24,7 @@ function ProjectCard({ project, onSelect }) {
             onClick={() => onSelect(project)}
             aria-label={`View ${project.title}`}
         >
-            {isVideo ? (
+            {project.type === "video" ? (
                 <video
                     src={project.thumbnail}
                     muted
@@ -40,14 +35,8 @@ function ProjectCard({ project, onSelect }) {
                     aria-label={project.title}
                 />
             ) : (
-                <img
-                    src={project.thumbnail}
-                    alt={project.title}
-                    loading="lazy"
-                    decoding="async"
-                />
+                <img src={project.thumbnail} alt={project.title} loading="lazy" decoding="async" />
             )}
-
             <span className="cap">{project.title}</span>
         </button>
     );

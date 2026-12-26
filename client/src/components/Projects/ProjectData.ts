@@ -1,5 +1,7 @@
 
-const projects = [
+import type { Project } from "./types";
+
+const projects: Project[] = [
     {
         title: "xeriphie’s Custom Animal Emotes",
         category: "emotes",

@@ -5,12 +5,13 @@ import projects from "./ProjectData";
 import ProjectCard from "./ProjectCard";
 import ProjectFilters from "./ProjectFilters";
 import ProjectLightbox from "./ProjectLightbox";
+import type { Filter, MediaProject } from "./types";
 
 import "./Projects.css";
 
 function Projects() {
-    const [activeFilter, setActiveFilter] = useState("all");
-    const [selectedProject, setSelectedProject] = useState(null);
+    const [activeFilter, setActiveFilter] = useState<Filter>("all");
+    const [selectedProject, setSelectedProject] = useState<MediaProject | null>(null);
 
     const filteredProjects =
         activeFilter === "all"

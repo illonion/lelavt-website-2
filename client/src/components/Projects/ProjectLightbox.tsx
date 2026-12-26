@@ -1,22 +1,27 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type SyntheticEvent } from "react";
+import type { MediaProject } from "./types";
 
-function ProjectLightbox({ project, onClose }) {
-    const dialogRef = useRef(null);
+type Props = {
+    project: MediaProject | null;
+    onClose: () => void;
+};
+
+function ProjectLightbox({ project, onClose }: Props) {
+    const dialogRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
         const dialog = dialogRef.current;
-        if (project && !dialog.open) dialog.showModal();
+        if (project && dialog && !dialog.open) dialog.showModal();
     }, [project]);
 
-    const close = () => dialogRef.current.close();
-    const isVideo = project?.type === "video";
+    const close = () => dialogRef.current?.close();
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // If the full-size image fails to load, show the thumbnail instead.
-    const useThumbnail = (e) => {
-        e.currentTarget.onerror = null;
-        if (e.currentTarget.getAttribute("src") !== project.thumbnail) {
-            e.currentTarget.src = project.thumbnail;
+    const showThumbnail = (e: SyntheticEvent<HTMLImageElement>) => {
+        const img = e.currentTarget;
+        if (project && img.getAttribute("src") !== project.thumbnail) {
+            img.src = project.thumbnail;
         }
     };
 
@@ -30,17 +35,12 @@ function ProjectLightbox({ project, onClose }) {
         >
             {project && (
                 <div className="lb-body">
-                    <button
-                        type="button"
-                        className="lb-close"
-                        onClick={close}
-                        aria-label="Close"
-                    >
+                    <button type="button" className="lb-close" onClick={close} aria-label="Close">
                         &times;
                     </button>
 
                     <div className="lb-media">
-                        {isVideo ? (
+                        {project.type === "video" ? (
                             <video
                                 key={project.full}
                                 src={project.full}
@@ -55,19 +55,13 @@ function ProjectLightbox({ project, onClose }) {
                                 key={project.full}
                                 src={project.full}
                                 alt={project.title}
-                                onError={useThumbnail}
+                                onError={showThumbnail}
                             />
                         )}
                     </div>
 
                     <p className="lb-title">{project.title}</p>
-
-                    <a
-                        className="btn alt"
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                    <a className="btn alt" href={project.href} target="_blank" rel="noopener noreferrer">
                         See it on VGen
                     </a>
                 </div>
