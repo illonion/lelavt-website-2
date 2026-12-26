@@ -8,7 +8,7 @@ function Home() {
     return (
         <>
             <Nav />
-            <main>
+            <main id="top">
                 <Header />
                 <About />
                 <Projects />

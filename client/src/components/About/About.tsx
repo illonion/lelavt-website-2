@@ -6,7 +6,7 @@ function About() {
             <div className="glass">
                 <h2>About me</h2>
                 <p>Hi, I’m Lela. Welcome to my magical world!</p>
-                <p>I am a video editor and animator, specialisizing in osu! tournament related content. Come see my work below!</p>
+                <p>I am a video editor and animator, specializing in osu! tournament related content. Come see my work below!</p>
             </div>
         </section>
     )

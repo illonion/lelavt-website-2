@@ -1,50 +1,78 @@
+import { useEffect, useRef } from "react";
 
 function ProjectLightbox({ project, onClose }) {
-    if (!project) return null;
+    const dialogRef = useRef(null);
 
-    const isVideo = project.type === "video";
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (project && !dialog.open) dialog.showModal();
+    }, [project]);
+
+    const close = () => dialogRef.current.close();
+    const isVideo = project?.type === "video";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // If the full-size image fails to load, show the thumbnail instead.
+    const useThumbnail = (e) => {
+        e.currentTarget.onerror = null;
+        if (e.currentTarget.getAttribute("src") !== project.thumbnail) {
+            e.currentTarget.src = project.thumbnail;
+        }
+    };
 
     return (
-        <div className="lightbox" onClick={onClose}>
-            <div
-                className="lightbox-content"
-                onClick={(e) => e.stopPropagation()}
-            >
-                <button
-                    type="button"
-                    className="lightbox-close"
-                    onClick={onClose}
-                    aria-label="Close preview"
-                >
-                    &times;
-                </button>
+        <dialog
+            id="lb"
+            ref={dialogRef}
+            aria-label="Piece viewer"
+            onClose={onClose}
+            onClick={(e) => e.target === e.currentTarget && close()}
+        >
+            {project && (
+                <div className="lb-body">
+                    <button
+                        type="button"
+                        className="lb-close"
+                        onClick={close}
+                        aria-label="Close"
+                    >
+                        &times;
+                    </button>
 
-                {isVideo ? (
-                    <video
-                        src={project.full}
-                        controls
-                        autoPlay
-                        playsInline
-                    />
-                ) : (
-                    <img src={project.full} alt={project.title} />
-                )}
+                    <div className="lb-media">
+                        {isVideo ? (
+                            <video
+                                key={project.full}
+                                src={project.full}
+                                controls
+                                loop
+                                muted
+                                playsInline
+                                autoPlay={!reduceMotion}
+                            />
+                        ) : (
+                            <img
+                                key={project.full}
+                                src={project.full}
+                                alt={project.title}
+                                onError={useThumbnail}
+                            />
+                        )}
+                    </div>
 
-                <div className="lightbox-caption">
-                    <h3>{project.title}</h3>
+                    <p className="lb-title">{project.title}</p>
 
-                    {project.href && (
-                        <a
-                            href={project.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            View original portfolio
-                        </a>
-                    )}
+                    <a
+                        className="btn alt"
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        See it on VGen
+                    </a>
                 </div>
-            </div>
-        </div>
+            )}
+        </dialog>
     );
 }
 
