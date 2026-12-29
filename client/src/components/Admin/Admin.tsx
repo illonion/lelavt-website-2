@@ -18,6 +18,24 @@ export default function Admin() {
 
     const [link, setLink] = useState("");
     const [category, setCategory] = useState("");
+    const [message, setMessage] = useState("");
+
+    async function addPiece() {
+        setMessage("Adding...");
+        const res = await fetch("/api/projects", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ link, category }),
+        });
+
+        if (!res.ok) {
+            setMessage("Couldn't add that link.");
+            return;
+        }
+        setLink("");
+        setCategory("");
+        setMessage("Added!");
+    }
 
     return (
         <>
@@ -34,7 +52,7 @@ export default function Admin() {
                             <form
                                 onSubmit={(e) => {
                                     e.preventDefault();
-                                    console.log({ link, category });
+                                    addPiece();
                                 }}
                             >
                                 <Stack spacing={2}>
@@ -68,6 +86,7 @@ export default function Admin() {
                                     <Button type="submit" variant="contained" size="large">
                                         Add
                                     </Button>
+                                    {message && <p>{message}</p>}
                                 </Stack>
                             </form>
                         </ThemeProvider>
