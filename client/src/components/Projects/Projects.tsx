@@ -1,17 +1,27 @@
+import { useEffect, useState } from "react";
 
-import { useState } from "react";
-
-import projects from "./ProjectData";
 import ProjectCard from "./ProjectCard";
 import ProjectFilters from "./ProjectFilters";
 import ProjectLightbox from "./ProjectLightbox";
-import type { Filter, MediaProject } from "./types";
+import type { Filter, MediaProject, Project } from "./types";
 
 import "./Projects.css";
 
 function Projects() {
     const [activeFilter, setActiveFilter] = useState<Filter>("all");
     const [selectedProject, setSelectedProject] = useState<MediaProject | null>(null);
+    const [projects, setProjects] = useState<Project[]>([]);
+    const [error, setError] = useState(false);
+
+    useEffect(() => {
+        fetch("/api/projects")
+            .then((res) => {
+                if (!res.ok) throw new Error(`${res.status}`);
+                return res.json();
+            })
+            .then(setProjects)
+            .catch(() => setError(true));
+    }, []);
 
     const filteredProjects =
         activeFilter === "all"
@@ -33,6 +43,8 @@ function Projects() {
                 activeFilter={activeFilter}
                 setActiveFilter={setActiveFilter}
             />
+
+            {error && <p>Couldn't load the gallery. Please try again later.</p>}
 
             <div className="gallery">
                 {filteredProjects.map((project) => (
