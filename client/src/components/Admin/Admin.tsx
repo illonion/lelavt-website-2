@@ -34,16 +34,22 @@ export default function Admin() {
                             <form
                                 onSubmit={(e) => {
                                     e.preventDefault();
-                                    console.log({ link, category }); // send to the server later
+                                    console.log({ link, category });
                                 }}
                             >
                                 <Stack spacing={2}>
                                     <TextField
-                                        label="Link e.g. https://vgen.co/lela/portfolio/showcase/liyu_-s-custom-inquiry/fd6ef0c1-f89c-4b7c-a253-8d92ce653ed4"
+                                        label="Portfolio link"
                                         type="url"
                                         required
                                         value={link}
                                         onChange={(e) => setLink(e.target.value)}
+                                        placeholder="https://..."
+                                        helperText="VGen or YouTube, e.g. vgen.co/portfolio/368368e1-66ad-4b31-a248-589282757310"
+                                        slotProps={{
+                                            inputLabel: { shrink: true },
+                                            formHelperText: { sx: { overflowWrap: "anywhere" } },
+                                        }}
                                     />
                                     <FormControl fullWidth required>
                                         <InputLabel id="category-label">Category</InputLabel>
