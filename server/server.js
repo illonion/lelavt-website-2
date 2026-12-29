@@ -3,6 +3,7 @@ import cors from 'cors';
 import 'dotenv/config';
 import cookieSession from 'cookie-session';
 import { auth } from './auth.js';
+import { projects } from './projects.js';
 import helmet from 'helmet';
 import morgan from 'morgan';
 
@@ -26,6 +27,7 @@ app.use(cookieSession({
     secure: process.env.NODE_ENV === 'production',
 }));
 app.use('/api/auth', auth);
+app.use('/api/projects', projects);
 
 app.listen(PORT, () => {
     console.log(`Server listening on http://localhost:${PORT}`);
