@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { useLoaderData } from "react-router";
+import { FormControl, InputLabel, MenuItem, Select } from '@mui/material';
+
 import Nav from '../Nav/Nav'
 import './Admin.css'
 
@@ -12,6 +15,8 @@ export default function Admin() {
         if (res.ok) window.location.assign("/");
     }
 
+    const [role, setRole] = useState('');
+
     return (
         <>
             <Nav />
@@ -21,7 +26,22 @@ export default function Admin() {
                     <button className="btn" onClick={logout}>Logout</button>
                 </section>
                 <section>
-                    <h2></h2>
+                    <div className="glass">
+                        <h2>Add a piece of work</h2>
+                            <FormControl fullWidth>
+                                <InputLabel id="role-label">Role</InputLabel>
+                                <Select
+                                  labelId="role-label"
+                                  value={role}
+                                  label="Role"
+                                  onChange={(e) => setRole(e.target.value)}
+                                >
+                                    <MenuItem value="admin">Admin</MenuItem>
+                                    <MenuItem value="editor">Editor</MenuItem>
+                                    <MenuItem value="viewer">Viewer</MenuItem>
+                                </Select>
+                            </FormControl>
+                    </div>
                 </section>
             </main>
         </>
