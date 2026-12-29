@@ -2,7 +2,7 @@ const VGEN_USER = 'lela';
 
 export async function lookupVgen(link) {
     const url = new URL(link);
-    const id = url.searchParams.get('showcase') ?? url.pathname.match(/^\/portfolio\/([\w-]+)$/)?.[1];
+    const id = url.searchParams.get('showcase') ?? url.pathname.match(/\/portfolio\/(?:.*\/)?([0-9a-f-]{36})\/?$/i)?.[1];
     if (url.protocol !== 'https:' || url.hostname !== 'vgen.co' || !id) {
         throw new Error('Not a VGen portfolio link');
     }
