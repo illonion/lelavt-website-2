@@ -18,6 +18,7 @@
     "express": "^5.3.0",
     "helmet": "^8.3.0",
     "lelavt-website": "file:..",
-    "morgan": "^1.12.1"
+    "morgan": "^1.12.1",
+    "mysql2": "^3.27.0"
   }
 }
