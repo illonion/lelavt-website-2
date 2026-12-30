@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider, redirect } from "react-router";
 import Home from "./components/Home/Home.tsx";
 import './App.css'
 import Admin from "./components/Admin/Admin.tsx";
+import { useCursors } from "./utils/useCursor.ts";
 
 async function adminLoader() {
   const res = await fetch("/api/auth/me")
@@ -33,6 +34,8 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
+  useCursors();
+
   return (
     <RouterProvider router={router} />
   )
