@@ -48,3 +48,18 @@ projects.delete('/:id', requireAdmin, async (req, res) => {
     const [result] = await pool.execute('DELETE FROM projects WHERE id = ?', [req.params.id]);
     res.sendStatus(result.affectedRows ? 204 : 404);
 });
+
+projects.patch('/:id', requireAdmin, async (req, res) => {
+    const title = String(req.body?.title ?? '').trim();
+    const { category } = req.body ?? {};
+
+    if (!title || title.length > 255 || !CATEGORIES.includes(category)) {
+        return res.status(400).json({ error: 'A title and category are required' });
+    }
+
+    const [result] = await pool.execute(
+        'UPDATE projects SET title = ?, category = ? WHERE id = ?',
+        [title, category, req.params.id]
+    );
+    res.sendStatus(result.affectedRows ? 204 : 404);
+});

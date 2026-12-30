@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLoaderData } from "react-router";
 import { Button, FormControl, InputLabel, MenuItem, Select, Stack, TextField, ThemeProvider } from "@mui/material";
 import { theme } from "./theme";
+import PieceList from "./PieceList";
 
 import Nav from '../Nav/Nav'
 import './Admin.css'
@@ -9,6 +10,7 @@ import './Admin.css'
 type User = { id: number; username: string };
 
 export default function Admin() {
+    const [version, setVersion] = useState(0);
     const user = useLoaderData<User>();
 
     async function logout() {
@@ -35,6 +37,7 @@ export default function Admin() {
         setLink("");
         setCategory("");
         setMessage("Added!");
+        setVersion((v) => v + 1);
     }
 
     return (
@@ -91,6 +94,9 @@ export default function Admin() {
                             </form>
                         </ThemeProvider>
                     </div>
+                </section>
+                <section>
+                    <PieceList key={version} />
                 </section>
             </main>
         </>
