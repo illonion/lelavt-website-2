@@ -1,30 +1,89 @@
+
 const VGEN_USER = 'lela';
+const REQUEST_TIMEOUT = 10000;
 
 export async function lookupVgen(link) {
-    const url = new URL(link);
-    const id = url.searchParams.get('showcase') ?? url.pathname.match(/\/portfolio\/(?:.*\/)?([0-9a-f-]{36})\/?$/i)?.[1];
-    if (url.protocol !== 'https:' || url.hostname !== 'vgen.co' || !id) {
-        throw new Error('Not a VGen portfolio link');
+    let url;
+
+    try {
+        url = new URL(link);
+    } catch {
+        throw new Error('Invalid VGen link');
     }
 
-    const page = `https://vgen.co/${VGEN_USER}/portfolio?showcase=${encodeURIComponent(id)}`;
-    const res = await fetch(page);
-    if (!res.ok) throw new Error(`VGen returned ${res.status}`);
+    const id =
+        url.searchParams.get('showcase') ??
+        url.pathname.match(
+            /\/portfolio\/(?:.*\/)?([0-9a-f-]{36})\/?$/i
+        )?.[1];
 
-    const json = (await res.text()).match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s)?.[1];
-    const piece = json && JSON.parse(json).props.pageProps.linkedShowcase;
+    if (
+        url.protocol !== 'https:' ||
+        url.hostname !== 'vgen.co' ||
+        url.port ||
+        !id ||
+        !/^[0-9a-f-]{36}$/i.test(id)
+    ) {
+        throw new Error('Not a valid VGen portfolio link');
+    }
+
+    const page =
+        `https://vgen.co/${VGEN_USER}/portfolio?showcase=${encodeURIComponent(id)}`;
+
+    const res = await fetch(page, {
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT)
+    });
+
+    if (!res.ok) {
+        throw new Error(`VGen returned ${res.status}`);
+    }
+
+    const html = await res.text();
+
+    const json = html.match(
+        /<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s
+    )?.[1];
+
+    if (!json) {
+        throw new Error('Could not read VGen page data');
+    }
+
+    let data;
+
+    try {
+        data = JSON.parse(json);
+    } catch {
+        throw new Error('Invalid VGen page data');
+    }
+
+    const piece = data.props?.pageProps?.linkedShowcase;
     const item = piece?.showcaseItems?.[0];
-    if (piece?.showcaseID !== id || !item) throw new Error('Piece not found on that page');
 
-    const suffix = item.url.includes('/verified/') ? '-showcase-thumbnail' : '-thumbnail';
-    const guess = item.url.replace(/(\.\w+)$/, `${suffix}$1`);
-    const found = await fetch(guess, { method: 'HEAD' });
+    if (piece?.showcaseID !== id || !item) {
+        throw new Error('Piece not found on that page');
+    }
+
+    let assetUrl;
+
+    try {
+        assetUrl = new URL(item.url);
+    } catch {
+        throw new Error('Invalid VGen asset URL');
+    }
+
+    if (assetUrl.protocol !== 'https:') {
+        throw new Error('Invalid VGen asset URL');
+    }
 
     return {
         title: piece.title,
-        type: item.type === 'VIDEO' || item.url.endsWith('.webm') ? 'video' : 'image',
-        thumbnail: found.ok ? guess : item.url,
-        full: item.url,
+        type:
+            item.type === 'VIDEO' ||
+            assetUrl.pathname.toLowerCase().endsWith('.webm')
+                ? 'video'
+                : 'image',
+        thumbnail: assetUrl.href,
+        full: assetUrl.href,
         href: `https://vgen.co/portfolio/${id}`,
     };
 }
