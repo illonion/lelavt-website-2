@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://lelavt.zhou-lawrence-yz.workers.dev/sitemap.xml
