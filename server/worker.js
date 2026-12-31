@@ -20,7 +20,22 @@ app.use(cookieSession({
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
 }));
-
+app.use('/api', async(req, res, next) => {
+    try {
+        const ip = req.get('cf-connecting-ip') || req.ip;
+        const { success } = await env.API_RATE_LIMITER.limit({ key: ip });
+        if (!success) {
+            return res.status(429).json({
+                error: 'Too many requests. Please try again later.'
+            });
+        }
+        next();
+    }
+    catch (err) {
+        console.error('Rate limiter error:', err);
+        next();
+    }
+})
 app.use('/api/auth', auth);
 app.use('/api/projects', projects);
 app.use('/api/:param', (req, res) => res.status(404).json({ error: 'Not found' }));
