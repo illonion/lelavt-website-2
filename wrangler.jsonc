@@ -1,15 +1,27 @@
 {
-  "name": "lelavt",
-  "main": "server/worker.js",
-  "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["nodejs_compat"],
-  "assets": {
-    "directory": "./client/dist",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
-  },
-  "vars": { "NODE_ENV": "production" },
-  "d1_databases": [
-    { "binding": "DB", "database_name": "lelavt", "database_id": "7173c045-5cdb-4d21-befe-37d8993001dd" }
-  ]
+    "name": "lelavt",
+    "main": "server/worker.js",
+    "compatibility_date": "2026-12-01",
+    "compatibility_flags": ["nodejs_compat"],
+    "assets": {
+        "directory": "./client/dist",
+        "not_found_handling": "single-page-application",
+        "run_worker_first": ["/api/*"]
+    },
+    "vars": {
+        "NODE_ENV": "production",
+        "OSU_CLIENT_ID": "80649",
+        "OSU_REDIRECT_URI": "https://lelavt.zhou-lawrence-yz.workers.dev/api/auth/callback",
+        "CLIENT_URL": "https://lelavt.zhou-lawrence-yz.workers.dev",
+        "ADMIN_OSU_IDS": "19607568,8306102"
+    },
+    "d1_databases": [
+        { "binding": "DB", "database_name": "lelavt", "database_id": "7173c045-5cdb-4d21-befe-37d8993001dd" }
+    ],
+    "secrets": {
+        "required": [
+            "SESSION_SECRET",
+            "OSU_CLIENT_SECRET"
+        ]
+    }
 }

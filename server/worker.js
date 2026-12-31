@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import cookieSession from 'cookie-session';
 import { auth } from './auth.js';
 import { projects } from './projects.js';
+import { env } from 'cloudflare:workers';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -13,7 +14,7 @@ app.use(morgan('tiny'));
 app.use(express.json());
 app.use(cookieSession({
     name: 'session',
-    keys: [process.env.SESSION_SECRET],
+    keys: [env.SESSION_SECRET],
     maxAge: 24 * 60 * 60 * 1000,
     httpOnly: true,
     sameSite: 'lax',

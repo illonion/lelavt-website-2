@@ -1,7 +1,14 @@
 import crypto from "node:crypto";
 import { Router } from "express";
+import { env } from 'cloudflare:workers';
 
-const { OSU_CLIENT_ID, OSU_CLIENT_SECRET, OSU_REDIRECT_URI, CLIENT_URL, ADMIN_OSU_IDS = "" } = process.env;
+const {
+    OSU_CLIENT_ID,
+    OSU_CLIENT_SECRET,
+    OSU_REDIRECT_URI,
+    CLIENT_URL,
+    ADMIN_OSU_IDS = ""
+} = env;
 const adminIds = new Set(ADMIN_OSU_IDS.split(",").map((id) => id.trim()).filter(Boolean));
 
 export const auth = Router();
