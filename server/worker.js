@@ -10,7 +10,8 @@ import { env } from 'cloudflare:workers';
 const app = express();
 app.set('trust proxy', 1);
 app.use(helmet());
-app.use(morgan('tiny'));
+morgan.token('path', req => req.path);
+app.use(morgan(':method :path :status :res[content-length] - :response-time ms'));
 app.use(express.json());
 app.use(cookieSession({
     name: 'session',
@@ -18,7 +19,7 @@ app.use(cookieSession({
     maxAge: 24 * 60 * 60 * 1000,
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: true,
 }));
 app.use('/api', async(req, res, next) => {
     try {
@@ -36,6 +37,25 @@ app.use('/api', async(req, res, next) => {
         next();
     }
 })
+
+app.use('/api', (req, res, next) => {
+    const safeMethods = ['GET', 'HEAD', 'OPTIONS'];
+
+    if (safeMethods.includes(req.method)) {
+        return next();
+    }
+
+    const origin = req.get('Origin');
+
+    if (origin !== allowedOrigin) {
+        return res.status(403).json({
+            error: 'Invalid request origin'
+        });
+    }
+
+    next();
+});
+
 app.use('/api/auth', auth);
 app.use('/api/projects', projects);
 app.use('/api/:param', (req, res) => res.status(404).json({ error: 'Not found' }));
