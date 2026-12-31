@@ -19,3 +19,4 @@ node_modules
 .dev.vars
 secrets.production.env
 .dev.env
+backups
