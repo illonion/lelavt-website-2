@@ -48,7 +48,7 @@ app.use('/api', (req, res, next) => {
     const origin = req.get('Origin');
 
     const allowedOrigin = 'https://lelavt.zhou-lawrence-yz.workers.dev';
-    
+
     if (origin !== allowedOrigin) {
         return res.status(403).json({
             error: 'Invalid request origin'
@@ -56,6 +56,14 @@ app.use('/api', (req, res, next) => {
     }
 
     next();
+});
+
+const safeMethods = ['GET', 'HEAD', 'OPTIONS'];
+
+app.use((req, res, next) => {
+    if (safeMethods.includes(req.method)) return next();
+    if (env.APP_ORIGIN && req.get('origin') === env.APP_ORIGIN) return next();
+    res.status(403).json({ error: 'Invalid origin' });
 });
 
 app.use('/api/auth', auth);

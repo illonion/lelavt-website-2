@@ -9,6 +9,7 @@
         "run_worker_first": ["/api/*"]
     },
     "vars": {
+        "APP_ORIGIN": "https://lelavt.zhou-lawrence-yz.workers.dev",
         "NODE_ENV": "production",
         "OSU_CLIENT_ID": "80649",
         "OSU_REDIRECT_URI": "https://lelavt.zhou-lawrence-yz.workers.dev/api/auth/callback",
