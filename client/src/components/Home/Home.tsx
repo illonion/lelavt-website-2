@@ -5,6 +5,7 @@ import Projects from '../Projects/Projects'
 import Contact from '../Contact/Contact'
 import FairyDustCursor from "../../utils/fairy-dust-cursor";
 import './Home.css'
+import Footer from '../Footer/footer'
 
 function Home() {
     return (
@@ -17,6 +18,7 @@ function Home() {
                 <Contact />
             </main>
             <FairyDustCursor />
+            <Footer />
         </>
     )
 }

@@ -3,6 +3,7 @@ import { useLoaderData } from "react-router";
 import { Button, FormControl, InputLabel, MenuItem, Select, Stack, TextField, ThemeProvider } from "@mui/material";
 import { theme } from "./theme";
 import PieceList from "./PieceList";
+import Footer from "../Footer/footer";
 
 import Nav from '../Nav/Nav'
 import './Admin.css'
@@ -99,6 +100,7 @@ export default function Admin() {
                     <PieceList key={version} />
                 </section>
             </main>
+            <Footer />
         </>
     )
 }
