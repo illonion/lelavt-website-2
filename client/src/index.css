@@ -27,7 +27,7 @@ html {
 
 body {
     margin: 0;
-    background: var(--deep) url("assets/background.webp") center/cover fixed no-repeat;
+    background: var(--deep) url("assets/background-small.webp") center/cover fixed no-repeat;
     color: var(--ink);
     font: 400 1.0625rem / 1.65 var(--font);
     min-height: 100%;

@@ -1,7 +1,6 @@
 import { createBrowserRouter, RouterProvider, redirect } from "react-router";
 import Home from "./components/Home/Home.tsx";
 import './App.css'
-import Admin from "./components/Admin/Admin.tsx";
 import { useCursors } from "./utils/useCursor.ts";
 
 async function adminLoader() {
@@ -21,7 +20,9 @@ const router = createBrowserRouter([
   },
   {
     path: "/admin",
-    element: <Admin />,
+    lazy: {
+      Component: async () => (await import("./components/Admin/Admin.tsx")).default,
+    },
     loader: adminLoader,
     HydrateFallback: () => null
   },
