@@ -10,6 +10,8 @@ export default function Contact() {
                 <a href="https://www.twitch.tv/lelavt" target="_blank" rel="noopener">Twitch <span>lelavt</span></a>
                 <a href="https://discord.gg/9MnrqW6nkm" target="_blank" rel="noopener">Discord <span>Join the server</span></a>
                 <a href="https://osu.ppy.sh/users/19607568" target="_blank" rel="noopener">osu! <span>My profile</span></a>
+                <a href="mailto:lelavt01@gmail.com" target="_blank" rel="noopener">Contact Me <span>Email</span></a>
+                <a href="mailto:lelastechcup@gmail.com" target="_blank" rel="noopener">Contact Me <span>Tournament Email</span></a>
             </div>
         </section>
     )
