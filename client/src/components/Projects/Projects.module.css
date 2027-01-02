@@ -1,11 +1,5 @@
 /* ---- Portfolio gallery ---- */
-#about,
-#contact {
-    max-width: 40rem;
-    margin-inline: auto
-}
-
-.work-intro {
+.workIntro {
     color: var(--muted);
     margin-bottom: 1.25rem
 }
@@ -42,7 +36,7 @@
 
 .filters button:focus-visible,
 .piece:focus-visible,
-.lb-close:focus-visible {
+.lbClose:focus-visible {
     outline: 3px solid var(--glow);
     outline-offset: 3px
 }
@@ -132,7 +126,7 @@
     font-weight: 700
 }
 
-dialog#lb {
+.lb {
     width: min(92vw, 56rem);
     max-height: 92svh;
     padding: 0;
@@ -143,11 +137,11 @@ dialog#lb {
     overflow: auto
 }
 
-dialog#lb::backdrop {
+.lb::backdrop {
     background: rgba(0, 0, 0, .78)
 }
 
-.lb-body {
+.lbBody {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -156,14 +150,14 @@ dialog#lb::backdrop {
     padding: 1rem
 }
 
-.lb-media {
+.lbMedia {
     width: 100%;
     display: flex;
     justify-content: center
 }
 
-.lb-media img,
-.lb-media video {
+.lbMedia img,
+.lbMedia video {
     max-width: 100%;
     max-height: 68svh;
     width: auto;
@@ -171,14 +165,14 @@ dialog#lb::backdrop {
     border-radius: 1rem
 }
 
-.lb-title {
+.lbTitle {
     margin: 0;
     font-weight: 800;
     color: var(--cream);
     text-align: center
 }
 
-.lb-close {
+.lbClose {
     position: absolute;
     top: .6rem;
     right: .6rem;

@@ -4,9 +4,8 @@ import { Button, FormControl, InputLabel, MenuItem, Select, Stack, TextField, Th
 import { theme } from "./theme";
 import PieceList from "./PieceList";
 import Footer from "../Footer/footer";
-
 import Nav from '../Nav/Nav'
-import './Admin.css'
+import styles from "../../index.module.css"
 
 type User = { id: number; username: string };
 
@@ -47,10 +46,12 @@ export default function Admin() {
             <main id="top">
                 <section>
                     <h2>Signed in as {user.username}</h2>
-                    <button className="btn" onClick={logout}>Logout</button>
+                    <button className={styles.btn} onClick={logout}>
+                        Logout
+                    </button>
                 </section>
                 <section>
-                    <div className="glass">
+                    <div className={styles.glass}>
                         <h2>Add a piece of work</h2>
                         <ThemeProvider theme={theme}>
                             <form

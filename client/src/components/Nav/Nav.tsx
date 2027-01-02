@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
-import './Nav.css'
+import styles from './Nav.module.css'
 import logo from "../../assets/logo.webp";
 
 const links = [
@@ -43,11 +43,11 @@ function Nav() {
     }, []);
 
     return (
-        <nav aria-label="Main">
-            <a className="nav-brand" href="/">
-                <img className="nav-logo" src={logo} alt="Lela, home" width="900" height="440" />
+        <nav className={styles.nav} aria-label="Main">
+            <a className={styles.navBrand} href="/">
+                <img className={styles.navLogo} src={logo} alt="Lela, home" width="900" height="440" />
             </a>
-            <div className="nav-links">
+            <div className={styles.navLinks}>
                 {links.map(({ id, label }) => (
                     <a key={id} href={`/#${id}`} aria-current={onHome && active === id ? "location" : undefined}>
                         {label}

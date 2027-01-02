@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Stack, TextField, ThemeProvider } from "@mui/material";
 import { theme } from "./theme";
+import styles from "../../index.module.css"
 
 type Piece = { id: number; title: string; category: string; thumbnail: string };
 
@@ -40,7 +41,7 @@ export default function PieceList() {
 
     return (
         <ThemeProvider theme={theme}>
-            <div className="glass">
+            <div className={styles.glass}>
                 <h2>Your pieces</h2>
                 {error && <p role="alert">{error}</p>}
 

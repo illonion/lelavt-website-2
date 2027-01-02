@@ -1,5 +1,7 @@
 import { useEffect, useRef, type SyntheticEvent } from "react";
 import type { MediaProject } from "./types";
+import stylesA from "./Projects.module.css";
+import stylesB from "../../index.module.css";
 
 type Props = {
     project: MediaProject | null;
@@ -27,19 +29,19 @@ function ProjectLightbox({ project, onClose }: Props) {
 
     return (
         <dialog
-            id="lb"
+            className={stylesA.lb}
             ref={dialogRef}
             aria-label="Piece viewer"
             onClose={onClose}
             onClick={(e) => e.target === e.currentTarget && close()}
         >
             {project && (
-                <div className="lb-body">
-                    <button type="button" className="lb-close" onClick={close} aria-label="Close">
+                <div className={stylesA.lbBody}>
+                    <button type="button" className={stylesA.lbClose} onClick={close} aria-label="Close">
                         &times;
                     </button>
 
-                    <div className="lb-media">
+                    <div className={stylesA.lbMedia}>
                         {project.type === "video" ? (
                             <video
                                 key={project.full}
@@ -60,8 +62,8 @@ function ProjectLightbox({ project, onClose }: Props) {
                         )}
                     </div>
 
-                    <p className="lb-title">{project.title}</p>
-                    <a className="btn alt" href={project.href} target="_blank" rel="noopener noreferrer">
+                    <p className={stylesA.lbTitle}>{project.title}</p>
+                    <a className={stylesB.btn + " " + stylesB.alt} href={project.href} target="_blank" rel="noopener noreferrer">
                         See it on VGen
                     </a>
                 </div>

@@ -1,0 +1,39 @@
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--deep);
+    background: var(--leaf);
+    border: 2px solid var(--leaf);
+    transition: 200ms ease-in-out;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--leaf);
+}
+
+.btn.alt {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+.btn.alt:hover {
+    background: var(--ink);
+    color: var(--deep);
+}
+
+/* Glass */
+.glass {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+}

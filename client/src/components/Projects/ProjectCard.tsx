@@ -1,4 +1,5 @@
 import type { MediaProject, Project } from "./types";
+import styles from "./Projects.module.css";
 
 type Props = {
     project: Project;
@@ -10,9 +11,9 @@ function ProjectCard({ project, onSelect }: Props) {
 
     if (project.type === "youtube") {
         return (
-            <a className="piece video" href={project.href} target="_blank" rel="noopener noreferrer">
+            <a className={styles.piece + " " + styles.video} href={project.href} target="_blank" rel="noopener noreferrer">
                 <img src={project.thumbnail} alt={project.title} loading="lazy" decoding="async" />
-                <span className="cap">{project.title}</span>
+                <span className={styles.cap}>{project.title}</span>
             </a>
         );
     }
@@ -20,7 +21,7 @@ function ProjectCard({ project, onSelect }: Props) {
     return (
         <button
             type="button"
-            className="piece"
+            className={styles.piece}
             onClick={() => onSelect(project)}
             aria-label={`View ${project.title}`}
         >
@@ -37,7 +38,7 @@ function ProjectCard({ project, onSelect }: Props) {
             ) : (
                 <img src={project.thumbnail} alt={project.title} loading="lazy" decoding="async" />
             )}
-            <span className="cap">{project.title}</span>
+            <span className={styles.cap}>{project.title}</span>
         </button>
     );
 }

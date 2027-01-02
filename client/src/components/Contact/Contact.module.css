@@ -4,7 +4,7 @@
     gap: .75rem
 }
 
-.links a {
+.links .link {
     display: flex;
     justify-content: space-between;
     min-height: 3.25rem;
@@ -18,11 +18,11 @@
     background: rgba(7, 20, 26, .4)
 }
 
-.links a:hover {
+.links .link:hover {
     border-color: var(--glow)
 }
 
-a:focus-visible {
+.link:focus-visible {
     outline: 3px solid var(--glow);
     outline-offset: 3px
 }

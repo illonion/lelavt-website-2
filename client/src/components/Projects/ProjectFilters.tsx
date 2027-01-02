@@ -1,4 +1,5 @@
 import type { Filter } from "./types";
+import styles from "./Projects.module.css"
 
 const filters: { label: string; value: Filter }[] = [
     { label: "All", value: "all" },
@@ -15,7 +16,7 @@ type Props = {
 
 function ProjectFilters({ activeFilter, setActiveFilter }: Props) {
     return (
-        <div className="filters" role="group" aria-label="Filter my work">
+        <div className={styles.filters} role="group" aria-label="Filter my work">
             {filters.map((filter) => (
                 <button
                     key={filter.value}

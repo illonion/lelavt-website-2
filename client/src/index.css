@@ -91,3 +91,9 @@ a:focus-visible {
 ::-webkit-scrollbar-thumb:hover {
     background: var(--leaf);
 }
+
+#about,
+#contact {
+    max-width: 40rem;
+    margin-inline: auto
+}
